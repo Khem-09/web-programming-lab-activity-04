@@ -27,7 +27,6 @@
         }
 
         public function viewBook($search = "", $genre = "") {
-            // $sql = "SELECT * FROM book WHERE (:search = '' OR title LIKE CONCAT('%', :search, '%')) AND (:genre = '' OR genre LIKE CONCAT('%', :genre, '%'))ORDER BY title ASC";
             $sql = "SELECT * FROM book WHERE title LIKE CONCAT('%', :search, '%') AND genre LIKE CONCAT('%', :genre, '%') ORDER BY title ASC";
             $query = $this->db->connect()->prepare($sql);
             $query->bindParam(":search", $search);
@@ -66,5 +65,6 @@
 
     // var_dump($obj->addBook());
     // var_dump($obj->viewBook());
+
 
 ?>
